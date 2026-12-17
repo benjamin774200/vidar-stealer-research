@@ -20,6 +20,7 @@ Everything here reads the files directly. Nothing here runs the malware, and the
 | `ghidra/` | `VidarRenameForBlog.java` renames the main steps and the string functions (`s_<text>`) in 2.3 and 4.3, and some variables and globals in the functions shown in the figures. It picks the build by image base (0x1a0000000 = 2.3, 0x14db50000 = 4.3) and leaves other files alone. It only replaces Ghidra's default `FUN_` names unless you set `FORCE = true`. `VerifyBlogNames.java` counts the names afterwards; `DisasmRange.java` prints the disassembly of address ranges. |
 | `extractors/` | `config_static.py` reads the 2.3 settings block; `config_v4.py` reads the 4.x settings block (plain, XOR and key-stretch modes). |
 | `decoders/` | `vm_check.py` re-implements the 2.3 string interpreter and stream cipher in Python and decodes one string as a check. |
+| `tools/` | Small file helpers. `pe_facts.py` prints PE header facts (needs `pefile`); `pehdr.py` and `pe_ep.py` print the build time, linker, Rich header, sections, image base and entry point; `consts.py` counts known constants and plain strings; `sbox.py` finds 256-byte substitution tables; `rdq.py` reads 8-byte values at an address; `nz.py` lists non-zero byte runs; `cmp_strings.py` compares string exports between builds. |
 
 ## How to run
 
